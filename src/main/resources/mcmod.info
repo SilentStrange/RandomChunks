@@ -1,0 +1,16 @@
+[
+{
+  "modid": "randomchunks",
+  "name": "Random Chunks",
+  "description": "Adds a new World Type called Random Chunks, this makes every chunk use a new random seed",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["Dreu"],
+  "credits": "",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]

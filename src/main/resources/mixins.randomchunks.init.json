@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.dreu.randomchunks.mixin.core",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(INIT)",
+  "mixins": ["LoaderMixin"]
+}

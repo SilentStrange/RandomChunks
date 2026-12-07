@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.dreu.randomchunks.mixin.world",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": ["ChunkProviderServerMixin"]
+}
