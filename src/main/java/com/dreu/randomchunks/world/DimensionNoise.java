@@ -30,7 +30,7 @@ public class DimensionNoise {
   private DimensionNoise(World world, Object generator) {
     scan(generator, Reflect.packagePrefix(generator.getClass()), 0, new IdentityHashMap<>(), new IdentityHashMap<>());
     this.world = world;
-    biomes = world.getBiomeProvider() instanceof RandomChunksBiomeProvider ? (RandomChunksBiomeProvider) world.getBiomeProvider() : null;
+    biomes = RandomChunksBiomeProvider.of(world);
   }
 
   public static int register(World world, IChunkGenerator generator) {
@@ -123,6 +123,8 @@ public class DimensionNoise {
         owners.add(owner);
         fields.add(field);
         slotIndex.add(slot);
+      } else if (value instanceof IChunkGenerator) {
+        scan(value, Reflect.packagePrefix(value.getClass()), 0, found, visited);
       } else if (depth < MAX_DEPTH && !value.getClass().isArray() && value.getClass().getName().startsWith(prefix)) {
         scan(value, prefix, depth + 1, found, visited);
       }

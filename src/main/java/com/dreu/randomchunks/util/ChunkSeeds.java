@@ -6,7 +6,8 @@ import net.minecraft.world.World;
 
 public class ChunkSeeds {
   public static long of(World world, int chunkX, int chunkZ) {
-    return world.getBiomeProvider() instanceof RandomChunksBiomeProvider ? ((RandomChunksBiomeProvider) world.getBiomeProvider()).chunkSeed(chunkX, chunkZ) : derive(world.getSeed(), chunkX, chunkZ);
+    RandomChunksBiomeProvider biomes = RandomChunksBiomeProvider.of(world);
+    return biomes != null ? biomes.chunkSeed(chunkX, chunkZ) : derive(world.getSeed(), chunkX, chunkZ);
   }
 
   public static long derive(long worldSeed, int chunkX, int chunkZ) {

@@ -7,6 +7,7 @@ import com.dreu.randomchunks.util.Scoped;
 import net.minecraft.init.Biomes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeProvider;
 import net.minecraft.world.gen.layer.GenLayer;
@@ -235,7 +236,8 @@ public class RandomChunksBiomeProvider extends BiomeProvider {
 
   @Override
   public boolean areBiomesViable(int x, int z, int radius, List<Biome> allowed) {
-    if (radius == 0) return allowed.contains(biome(quarterBiomeIds(x >> 4, z >> 4)[((z >> 2) & 3) << 2 | ((x >> 2) & 3)]));
+    if (radius == 0)
+      return allowed.contains(biome(quarterBiomeIds(x >> 4, z >> 4)[((z >> 2) & 3) << 2 | ((x >> 2) & 3)]));
     ViableKey key = new ViableKey(x, z, radius, allowed);
     Boolean viable = viableCache.get(key);
     if (viable == null) {
@@ -334,5 +336,16 @@ public class RandomChunksBiomeProvider extends BiomeProvider {
     public long getSeed() {
       return seed;
     }
+  }
+
+  @Nullable
+  public static RandomChunksBiomeProvider of(World world) {
+    BiomeProvider provider = world.getBiomeProvider();
+    if (provider instanceof RandomChunksBiomeProvider) return (RandomChunksBiomeProvider) provider;
+    for (Field field : Reflect.instanceFields(provider.getClass())) {
+      Object value = BiomeProvider.class.isAssignableFrom(field.getType()) ? Reflect.get(field, provider) : null;
+      if (value instanceof RandomChunksBiomeProvider) return (RandomChunksBiomeProvider) value;
+    }
+    return null;
   }
 }
